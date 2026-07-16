@@ -2,9 +2,10 @@ import Image from "next/image";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { ProjectsSection } from "@/components/projects/ProjectsSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { homeSections } from "@/data/home";
+import { ServicesSection } from "@/components/services/ServicesSection";
 
 import styles from "./page.module.css";
 
@@ -20,7 +21,7 @@ export default function Home() {
             src="/images/hero-embroidery.png"
             alt="Detail vyšívacího stroje při práci s černou nití"
             fill
-            priority
+            preload
             sizes="100vw"
           />
           <div className={styles.heroOverlay} aria-hidden="true" />
@@ -47,22 +48,8 @@ export default function Home() {
           </div>
         </section>
 
-        {homeSections.map((section) => (
-          <section
-            className={styles.section}
-            id={section.id}
-            key={section.id}
-            aria-labelledby={`${section.id}-title`}
-          >
-            <div className={styles.container}>
-              <p className={styles.eyebrow}>{section.eyebrow}</p>
-              <div className={styles.sectionHeading}>
-                <h2 id={`${section.id}-title`}>{section.title}</h2>
-                <p>{section.description}</p>
-              </div>
-            </div>
-          </section>
-        ))}
+        <ProjectsSection />
+        <ServicesSection />
 
         <AboutSection />
         <ContactSection />

@@ -54,6 +54,8 @@ Hotovo:
 - responzivní hlavička, přístupné mobilní menu, obrazový hero, kostra obsahových sekcí a patička;
 - navržená sekce O nás s hodnotami značky;
 - kontrastní kontaktní sekce s dočasnými údaji a stylizovanou mapou;
+- dvouúrovňový carousel vybraných realizací s lokálními testovacími obrázky;
+- responzivní mřížka šesti služeb s krátkými popisy a ilustračními obrázky;
 - datová vrstva pro navigaci a sekce domovské stránky;
 - základní TypeScript typy;
 - kontrola sestavení, lintingu a šířek 390 px a 1440 px.
@@ -232,7 +234,7 @@ Data nemají obsahovat JSX elementy ani vizuální logiku.
 
 ### Typová vrstva — `src/types`
 
-Zde jsou doménové typy sdílené mezi daty a komponentami. Typ `HomeSection` například omezuje povolená ID sekcí. Typy specifické pouze pro jednu komponentu mohou zůstat přímo u této komponenty.
+Zde jsou doménové typy sdílené mezi daty a komponentami. Typy `Project`, `ProjectImage` a `Service` drží stejný datový kontrakt mezi obsahovými soubory a prezentačními komponentami. Typy specifické pouze pro jednu komponentu mohou zůstat přímo u této komponenty.
 
 ### Statické soubory — `public`
 
@@ -412,14 +414,14 @@ Novou závislost přidávejte pouze v případě, že přináší jasnou hodnotu
 
 ## Jak přidat novou sekci
 
-Jednoduchá obsahová sekce domovské stránky:
+Nová obsahová sekce domovské stránky:
 
-1. Rozšiřte povolené `id` v `src/types/site.ts`, pokud jde o nový typ sekce.
-2. Přidejte položku do `src/data/home.ts`.
-3. Přidejte navigační položku do `src/data/navigation.ts`, pokud má být sekce v menu.
-4. Pokud potřebuje vlastní strukturu, vytvořte komponentu v `src/components/sections`.
-5. Přidejte styly do CSS modulu dané komponenty.
-6. Ověřte pořadí nadpisů, kotvu, mobilní layout a focus stav.
+1. Pro opakovatelný obsah vytvořte nebo rozšiřte odpovídající soubor v `src/data`, například `src/data/services.ts`.
+2. Přidejte sdílený datový typ do `src/types/site.ts`.
+3. Vytvořte komponentu ve vlastní doménové složce v `src/components`, například `src/components/services`.
+4. Přidejte navigační položku do `src/data/navigation.ts`, pokud má být sekce v menu.
+5. Připojte sekci v `src/app/page.tsx` a stylujte ji samostatným CSS modulem.
+6. Ověřte pořadí nadpisů, kotvu, mobilní layout, focus stav a chování obrázků.
 
 ## Jak přidat novou stránku
 

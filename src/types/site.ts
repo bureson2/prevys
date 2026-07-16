@@ -3,11 +3,23 @@ export type NavigationItem = {
   href: `#${string}`;
 };
 
-export type HomeSection = {
-  id: "realizace" | "sluzby";
-  eyebrow: string;
+export type ProjectImage = {
+  src: `/images/${string}`;
+  alt: string;
+};
+
+export type Service = {
+  id: string;
   title: string;
   description: string;
+  image: ProjectImage;
+};
+
+export type Project = {
+  id: string;
+  title: string;
+  category: string;
+  images: [ProjectImage, ...ProjectImage[]];
 };
 
 export type ContactDetails = {

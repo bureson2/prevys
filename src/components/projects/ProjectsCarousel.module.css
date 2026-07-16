@@ -1,0 +1,92 @@
+.carousel {
+  margin-top: var(--space-5);
+}
+
+.controls {
+  display: flex;
+  width: min(100%, var(--container));
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: 0 auto var(--space-3);
+  padding-inline: var(--page-gutter);
+}
+
+.controls p {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.controls p span {
+  color: var(--color-ink);
+}
+
+.controls > div {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.controls button {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+.controls button:hover:not(:disabled) {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.controls button:disabled {
+  cursor: default;
+  opacity: 0.28;
+}
+
+.track {
+  display: grid;
+  grid-auto-columns: minmax(17rem, 24vw);
+  grid-auto-flow: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0 var(--page-gutter) var(--space-3);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--page-gutter);
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track > li {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 90rem) {
+  .track {
+    padding-inline: max(var(--page-gutter), calc((100vw - var(--container)) / 2 + var(--page-gutter)));
+    scroll-padding-inline: max(var(--page-gutter), calc((100vw - var(--container)) / 2 + var(--page-gutter)));
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .track {
+    grid-auto-columns: min(82vw, 21rem);
+  }
+}
