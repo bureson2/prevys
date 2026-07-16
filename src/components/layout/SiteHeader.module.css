@@ -1,6 +1,10 @@
 .header {
-  position: relative;
+  position: absolute;
   z-index: 10;
+  inset: 0 0 auto;
+}
+
+.inner {
   display: grid;
   width: min(100%, var(--container));
   min-height: 5rem;
@@ -60,11 +64,12 @@
 }
 
 @media (max-width: 48rem) {
-  .header {
+  .inner {
     grid-template-columns: 1fr auto;
   }
 
-  .header nav {
+  .desktopNavigation,
+  .cta {
     display: none;
   }
 }

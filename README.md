@@ -51,7 +51,7 @@ Hotovo:
 - základní CSS reset;
 - český kořenový layout;
 - statická SEO a Open Graph metadata;
-- responzivní hlavička, hero, kostra obsahových sekcí a patička;
+- responzivní hlavička, přístupné mobilní menu, obrazový hero, kostra obsahových sekcí a patička;
 - datová vrstva pro navigaci a sekce domovské stránky;
 - základní TypeScript typy;
 - kontrola sestavení, lintingu a šířek 390 px a 1440 px.
@@ -63,7 +63,6 @@ Zatím chybí zejména:
 - galerie realizací a detailní stránky projektů;
 - finální texty služeb a příběhu společnosti;
 - kontaktní údaje, mapa a případný formulář;
-- mobilní interaktivní menu;
 - `sitemap`, `robots` soubor a strukturovaná data LocalBusiness;
 - produkční doména a canonical URL;
 - finální Open Graph obrázek;
@@ -481,16 +480,15 @@ Projekt aktuálně nevyžaduje proměnné prostředí. Až vzniknou:
 
 Doporučené pořadí dalších kroků:
 
-1. dokončit hlavičku, mobilní menu a hero s obrazovým podkladem;
-2. potvrdit logo, font a finální text hero sekce;
-3. navrhnout datový model realizace;
-4. vytvořit galerii a detailní stránky realizací;
-5. doplnit služby a proces zakázky;
-6. doplnit autentický příběh společnosti;
-7. přidat kontakty, mapu a poptávkovou cestu;
-8. dokončit technické SEO a strukturovaná data;
-9. provést výkonnostní, přístupnostní a obsahový audit;
-10. připravit produkční nasazení.
+1. potvrdit logo, font a finální text hero sekce;
+2. navrhnout datový model realizace;
+3. vytvořit galerii a detailní stránky realizací;
+4. doplnit služby a proces zakázky;
+5. doplnit autentický příběh společnosti;
+6. přidat kontakty, mapu a poptávkovou cestu;
+7. dokončit technické SEO a strukturovaná data;
+8. provést výkonnostní, přístupnostní a obsahový audit;
+9. připravit produkční nasazení.
 
 ## Pravidla pro AI nástroje
 

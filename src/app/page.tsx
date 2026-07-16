@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { homeSections } from "@/data/home";
@@ -11,22 +13,34 @@ export default function Home() {
 
       <main id="top">
         <section className={styles.hero} aria-labelledby="hero-title">
-          <div className={styles.container}>
-            <p className={styles.eyebrow}>Prémiové vyšívání</p>
-            <h1 id="hero-title" className={styles.heroTitle}>
-              Výšivky pro značky, firmy i jednotlivce.
-            </h1>
-            <p className={styles.heroText}>
-              Proměňujeme nápady v precizní výšivky, které vydrží a dělají
-              radost.
-            </p>
-            <div className={styles.heroActions}>
-              <a className={styles.primaryAction} href="#kontakt">
-                Nezávazná poptávka
-              </a>
-              <a className={styles.textAction} href="#realizace">
-                Prohlédnout realizace <span aria-hidden="true">↓</span>
-              </a>
+          <Image
+            className={styles.heroImage}
+            src="/images/hero-embroidery.png"
+            alt="Detail vyšívacího stroje při práci s černou nití"
+            fill
+            priority
+            sizes="100vw"
+          />
+          <div className={styles.heroOverlay} aria-hidden="true" />
+
+          <div className={`${styles.container} ${styles.heroContent}`}>
+            <div className={styles.heroCopy}>
+              <p className={styles.eyebrow}>Prémiové vyšívání</p>
+              <h1 id="hero-title" className={styles.heroTitle}>
+                Výšivky pro značky, firmy i jednotlivce.
+              </h1>
+              <p className={styles.heroText}>
+                Od jednoho originálu po firemní série. Proměňujeme vaše nápady
+                v precizní výšivky, které vydrží.
+              </p>
+              <div className={styles.heroActions}>
+                <a className={styles.primaryAction} href="#kontakt">
+                  Nezávazná poptávka <span aria-hidden="true">→</span>
+                </a>
+                <a className={styles.textAction} href="#realizace">
+                  Prohlédnout realizace <span aria-hidden="true">↓</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
