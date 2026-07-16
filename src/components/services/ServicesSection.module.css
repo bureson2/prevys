@@ -41,7 +41,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   border-top: 1px solid var(--color-line);
@@ -50,65 +50,66 @@
 }
 
 .card {
+  display: flex;
   min-width: 0;
-  padding: var(--space-3);
+  min-height: 17rem;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-3);
   border-right: 1px solid var(--color-line);
   border-bottom: 1px solid var(--color-line);
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.imageWrapper {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #ded9cf;
-}
-
-.image {
-  object-fit: cover;
-  filter: grayscale(0.28) saturate(0.8);
+  background: rgba(255, 255, 255, 0.28);
   transition:
-    filter 300ms ease,
-    transform 500ms ease;
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
-.card:hover .image {
-  filter: grayscale(0) saturate(1);
-  transform: scale(1.025);
-}
-
-.imageWrapper span {
-  position: absolute;
-  z-index: 1;
-  top: var(--space-2);
-  left: var(--space-2);
-  padding: 0.4rem 0.5rem;
-  background: rgba(17, 17, 15, 0.8);
+.card:hover {
+  background: var(--color-ink);
   color: var(--color-action-text);
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.cardTop svg {
+  width: 2.8rem;
+  height: 2.8rem;
+}
+
+.number {
+  color: var(--color-muted);
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
 
 .copy {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(8rem, 1.15fr);
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-1) var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-5);
 }
 
 .copy h3 {
   margin: 0;
-  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  font-size: clamp(1rem, 1.45vw, 1.3rem);
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.05;
 }
 
 .copy p {
+  margin-top: var(--space-2);
   color: var(--color-muted);
-  font-size: 0.82rem;
-  line-height: 1.55;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.card:hover .number,
+.card:hover .copy p {
+  color: rgba(255, 253, 250, 0.68);
 }
 
 @media (min-width: 48rem) {
@@ -118,30 +119,48 @@
   }
 }
 
-@media (max-width: 63.99rem) {
+@media (max-width: 74.99rem) {
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card {
+    min-height: 14rem;
   }
 }
 
 @media (max-width: 47.99rem) {
+  .section {
+    padding-block: var(--space-6);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    min-height: 13.5rem;
+    padding: var(--space-3);
+  }
+
+  .cardTop svg {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+}
+
+@media (max-width: 23rem) {
   .grid {
     grid-template-columns: 1fr;
   }
 
-  .copy {
-    grid-template-columns: minmax(8rem, 0.8fr) minmax(0, 1.2fr);
-  }
-}
-
-@media (max-width: 25rem) {
-  .copy {
-    grid-template-columns: 1fr;
+  .card {
+    min-height: 11rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .image {
+  .card {
     transition: none;
   }
 }

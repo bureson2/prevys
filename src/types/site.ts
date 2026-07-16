@@ -12,7 +12,7 @@ export type Service = {
   id: string;
   title: string;
   description: string;
-  image: ProjectImage;
+  icon: "flat" | "raised" | "patch" | "flag" | "merch" | "keychain";
 };
 
 export type Project = {

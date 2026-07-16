@@ -55,7 +55,7 @@ Hotovo:
 - navržená sekce O nás s hodnotami značky;
 - kontrastní kontaktní sekce s dočasnými údaji a stylizovanou mapou;
 - dvouúrovňový carousel vybraných realizací s lokálními testovacími obrázky;
-- responzivní mřížka šesti služeb s krátkými popisy a ilustračními obrázky;
+- kompaktní responzivní mřížka šesti služeb s vlastními SVG ikonami a krátkými popisy;
 - datová vrstva pro navigaci a sekce domovské stránky;
 - základní TypeScript typy;
 - kontrola sestavení, lintingu a šířek 390 px a 1440 px.
@@ -472,6 +472,17 @@ pnpm install --frozen-lockfile
 pnpm build
 pnpm start
 ```
+
+### Lokální předváděcí balíček
+
+Konfigurace `output: "standalone"` v `next.config.ts` nechává při buildu vytvořit minimální produkční server v `.next/standalone`. Pro předání náhledu bez instalace projektových závislostí je potřeba:
+
+1. spustit `pnpm build`;
+2. zkopírovat obsah `.next/standalone` do samostatné složky;
+3. přidat `public` a `.next/static` na odpovídající místa ve výsledné složce;
+4. přidat soubory z `demo` a celý adresář zabalit do ZIPu.
+
+Příjemce potřebuje pouze Node.js 20.9 nebo novější. Výsledný server se spouští příkazem `node server.js`; soubory `START-MAC.command` a `START-WINDOWS.bat` tento krok zjednodušují pro netechnické uživatele. Balíček je určený k lokálnímu prohlížení návrhu, nikoliv jako náhrada veřejného hostingu.
 
 Projekt aktuálně nevyžaduje proměnné prostředí. Až vzniknou:
 

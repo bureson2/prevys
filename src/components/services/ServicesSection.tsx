@@ -1,7 +1,6 @@
-import Image from "next/image";
-
 import { services } from "@/data/services";
 
+import { ServiceIcon } from "./ServiceIcon";
 import styles from "./ServicesSection.module.css";
 
 export function ServicesSection() {
@@ -26,15 +25,9 @@ export function ServicesSection() {
         <ul className={styles.grid}>
           {services.map((service, index) => (
             <li className={styles.card} key={service.id}>
-              <div className={styles.imageWrapper}>
-                <Image
-                  className={styles.image}
-                  src={service.image.src}
-                  alt={service.image.alt}
-                  fill
-                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                />
-                <span aria-hidden="true">
+              <div className={styles.cardTop}>
+                <ServiceIcon name={service.icon} />
+                <span className={styles.number} aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
