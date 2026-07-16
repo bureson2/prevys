@@ -1,0 +1,117 @@
+.about {
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--color-line);
+  background: var(--color-surface);
+  scroll-margin-top: 5rem;
+}
+
+.inner {
+  width: min(100%, var(--container));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.eyebrow {
+  margin-bottom: var(--space-3);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.intro h2 {
+  max-width: 18ch;
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.story {
+  display: grid;
+  max-width: 57rem;
+  gap: var(--space-4);
+  margin: var(--space-7) 0 var(--space-7) auto;
+  color: var(--color-muted);
+}
+
+.story p {
+  max-width: 39rem;
+}
+
+.story .lead {
+  color: var(--color-ink);
+  font-size: clamp(1.4rem, 3vw, 2.25rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.values {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.values li {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.number {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.values h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.values p {
+  max-width: 23rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 48rem) {
+  .story {
+    grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 1fr);
+    align-items: start;
+  }
+
+  .values {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .values li {
+    padding: var(--space-5);
+    border-right: 1px solid var(--color-line);
+  }
+
+  .values li:first-child {
+    padding-left: 0;
+  }
+
+  .values li:last-child {
+    padding-right: 0;
+    border-right: 0;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .about {
+    padding-block: var(--space-7);
+  }
+
+  .story {
+    margin-block: var(--space-6);
+  }
+}

@@ -52,6 +52,8 @@ Hotovo:
 - český kořenový layout;
 - statická SEO a Open Graph metadata;
 - responzivní hlavička, přístupné mobilní menu, obrazový hero, kostra obsahových sekcí a patička;
+- navržená sekce O nás s hodnotami značky;
+- kontrastní kontaktní sekce s dočasnými údaji a stylizovanou mapou;
 - datová vrstva pro navigaci a sekce domovské stránky;
 - základní TypeScript typy;
 - kontrola sestavení, lintingu a šířek 390 px a 1440 px.
@@ -61,8 +63,8 @@ Zatím chybí zejména:
 - finální logo a značkový font;
 - skutečné fotografie a optimalizované obrazové zdroje;
 - galerie realizací a detailní stránky projektů;
-- finální texty služeb a příběhu společnosti;
-- kontaktní údaje, mapa a případný formulář;
+- finální texty služeb a potvrzený příběh společnosti;
+- skutečné kontaktní údaje, poloha a případný formulář;
 - `sitemap`, `robots` soubor a strukturovaná data LocalBusiness;
 - produkční doména a canonical URL;
 - finální Open Graph obrázek;

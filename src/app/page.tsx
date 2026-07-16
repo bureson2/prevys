@@ -2,6 +2,8 @@ import Image from "next/image";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { ContactSection } from "@/components/sections/ContactSection";
 import { homeSections } from "@/data/home";
 
 import styles from "./page.module.css";
@@ -61,6 +63,9 @@ export default function Home() {
             </div>
           </section>
         ))}
+
+        <AboutSection />
+        <ContactSection />
       </main>
 
       <SiteFooter />

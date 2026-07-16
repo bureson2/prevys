@@ -1,0 +1,229 @@
+.contact {
+  padding-block: var(--space-8) var(--space-6);
+  background: var(--color-ink);
+  color: var(--color-action-text);
+  scroll-margin-top: 5rem;
+}
+
+.inner {
+  width: min(100%, var(--container));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.heading {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.eyebrow,
+.label,
+.placeholderNote,
+.mapNote {
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.heading h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.intro {
+  max-width: 31rem;
+  color: rgba(255, 253, 250, 0.65);
+}
+
+.email {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+  padding-block: var(--space-4);
+  border-block: 1px solid rgba(255, 253, 250, 0.25);
+  font-size: clamp(1.6rem, 5vw, 4.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  transition: opacity 160ms ease;
+}
+
+.email:hover {
+  opacity: 0.58;
+}
+
+.email span {
+  flex: 0 0 auto;
+  font-size: 0.5em;
+}
+
+.content {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+  align-content: start;
+  font-style: normal;
+}
+
+.label {
+  margin-bottom: var(--space-2);
+  color: rgba(255, 253, 250, 0.48);
+}
+
+.details a,
+.details div > p:not(.label) {
+  font-size: 0.95rem;
+}
+
+.details a {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 253, 250, 0.35);
+  text-underline-offset: 0.3em;
+}
+
+.map {
+  position: relative;
+  min-height: clamp(22rem, 45vw, 35rem);
+  overflow: hidden;
+  background: #d7d1c6;
+  color: var(--color-ink);
+  isolation: isolate;
+}
+
+.road {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  height: 2.6rem;
+  background: #f4f0e9;
+  box-shadow: 0 0 0 1px rgba(17, 17, 15, 0.08);
+}
+
+.roadOne {
+  width: 130%;
+  top: 36%;
+  left: -15%;
+  transform: rotate(-13deg);
+}
+
+.roadTwo {
+  width: 110%;
+  top: 48%;
+  left: 4%;
+  transform: rotate(53deg);
+}
+
+.roadThree {
+  width: 75%;
+  right: -8%;
+  bottom: 15%;
+  transform: rotate(-38deg);
+}
+
+.block {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  border: 1px solid rgba(17, 17, 15, 0.13);
+  background: rgba(255, 253, 250, 0.3);
+}
+
+.blockOne {
+  width: 32%;
+  height: 18%;
+  top: 8%;
+  right: 10%;
+  transform: rotate(7deg);
+}
+
+.blockTwo {
+  width: 35%;
+  height: 23%;
+  bottom: 7%;
+  left: 8%;
+  transform: rotate(-5deg);
+}
+
+.pin {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  width: 6rem;
+  height: 6rem;
+  place-items: center;
+  top: 48%;
+  left: 54%;
+  border: 1px solid var(--color-action-text);
+  border-radius: 50% 50% 50% 0;
+  background: var(--color-ink);
+  color: var(--color-action-text);
+  transform: translate(-50%, -50%) rotate(-45deg);
+  box-shadow: 0 1rem 2rem rgba(17, 17, 15, 0.22);
+}
+
+.pin span {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transform: rotate(45deg);
+}
+
+.mapNote {
+  position: absolute;
+  z-index: 4;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  padding: var(--space-1) var(--space-2);
+  background: rgba(244, 240, 233, 0.88);
+}
+
+.placeholderNote {
+  margin-top: var(--space-5);
+  color: rgba(255, 253, 250, 0.42);
+}
+
+@media (min-width: 48rem) {
+  .heading {
+    grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 0.6fr);
+    align-items: end;
+  }
+
+  .eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  .content {
+    grid-template-columns: minmax(18rem, 0.7fr) minmax(0, 1.3fr);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .contact {
+    padding-block: var(--space-7) var(--space-5);
+  }
+
+  .email {
+    margin-top: var(--space-6);
+  }
+}
+
+@media (max-width: 25rem) {
+  .details {
+    grid-template-columns: 1fr;
+  }
+}

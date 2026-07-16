@@ -15,18 +15,4 @@ export const homeSections: HomeSection[] = [
     description:
       "Od jednoho osobního kusu po větší firemní série. Rozsah služeb společně zpřesníme podle skutečné nabídky.",
   },
-  {
-    id: "o-nas",
-    eyebrow: "O nás",
-    title: "Řemeslo, přesnost a radost z výsledku",
-    description:
-      "Prostor pro příběh společnosti Prevyš, přístup k práci a důvody, proč zákazníci volí právě výšivku.",
-  },
-  {
-    id: "kontakt",
-    eyebrow: "Kontakt",
-    title: "Pojďme vytvořit něco, co bude vidět",
-    description:
-      "Kontaktní údaje, poptávková cesta a mapa provozovny budou součástí této sekce.",
-  },
 ];
